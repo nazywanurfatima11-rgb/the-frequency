@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Frequency — Radio & Magazine</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+:root{--pink:#f5b9cf;--blush:#fce5eb;--cream:#fff6e9;--lav:#c9b8dc;--blue:#a6c8d8;--plum:#77576c;--ink:#60495a;--line:#ebcbd8;--white:#fffdfb}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Nunito Sans',sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.topline{background:var(--plum);color:#fff;text-align:center;padding:8px;font:11px 'DM Mono';letter-spacing:2px}
+header{padding:24px max(5vw,20px) 16px;border-bottom:1px solid var(--line);background:#fff9f5}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:auto}
+.logo{font:italic 700 clamp(30px,5vw,48px) 'Playfair Display';color:var(--plum);letter-spacing:-1.5px}
+.tag{font:10px 'DM Mono';letter-spacing:2px;color:#a47b91;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+nav button,.pill{background:transparent;color:var(--plum);padding:10px 16px;border:1px solid var(--line);border-radius:99px;font-weight:800;font-size:13px}
+nav button.active,nav button:hover,.primary{background:var(--pink);border-color:var(--pink);color:#68475a}
+main{max-width:1180px;margin:28px auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 24px #9a64700b}
+.kicker{font:10px 'DM Mono';letter-spacing:2px;color:#b17d96}
+h1,h2,h3,p{margin-top:0}h1{font:italic 700 clamp(36px,5vw,62px)/1.04 'Playfair Display';color:var(--plum);margin:14px 0}
+h2{font:700 29px 'Playfair Display';color:var(--plum);margin-bottom:8px}
+h3{font:700 18px 'Playfair Display';color:var(--plum);margin-bottom:8px}
+.muted{color:#a18494;font-size:14px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{padding:11px 16px;border-radius:12px;background:var(--blush);color:var(--plum);font-weight:800}
+.btn.primary{background:var(--pink)}.btn.lav{background:#e9e0f5}.btn.blue{background:#e1eff5}
+.radio-art{min-height:260px;background:linear-gradient(145deg,#fce5eb,#e9e0f5);display:grid;place-items:center;border-radius:18px;position:relative;overflow:hidden}
+.radio{width:min(250px,80%);height:160px;background:#e9a9c2;border:7px solid #d68eaa;border-radius:25px;box-shadow:inset 0 0 0 3px #fbd9e5,0 15px 25px #8e5b7028;display:flex;align-items:center;justify-content:space-evenly;transform:rotate(-4deg)}
+.speaker{width:92px;height:92px;border-radius:50%;border:8px solid #f8d7e4;background:repeating-radial-gradient(circle,#b87996 0 3px,#e7a9c2 4px 7px);box-shadow:inset 0 0 0 5px #d88eaa}
+.knobs{display:grid;gap:12px}.knob{width:25px;height:25px;border-radius:50%;background:#fff0f5;border:5px solid #bc7893}
+.float{position:absolute;font-size:27px}.f1{top:20px;left:20px}.f2{right:24px;top:38px}.f3{bottom:20px;left:35px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fffdfb;border:1px solid var(--line);border-radius:18px;padding:18px}
+.cover{height:135px;border-radius:13px;background:linear-gradient(135deg,#f5b9cf,#c9b8dc);display:flex;align-items:center;justify-content:center;text-align:center;color:#77576c;font:italic 700 24px 'Playfair Display';padding:15px;margin-bottom:14px}
+.meta{font:10px 'DM Mono';letter-spacing:1px;color:#b17d96}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fffaf8;color:var(--ink);outline:none;margin:5px 0 12px}
+textarea{min-height:110px;resize:vertical}label{font-size:12px;font-weight:800;color:var(--plum)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden{display:none!important}.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+footer{text-align:center;padding:35px 20px;color:#a18494;font:10px 'DM Mono';letter-spacing:1.5px}
+.notice{background:#fff0d2;border:1px solid #eed9a9;border-radius:13px;padding:13px;font-size:12px;color:#856a42;margin:14px 0}
+.adminbox{background:#f9edf4;border:1px dashed #d9a9c0;border-radius:16px;padding:18px}
+.audio{width:100%;margin-top:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.headrow{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline">✦ INDEPENDENT RADIO & DIGITAL MAGAZINE · EST. 2026 ✦</div>
+<header>
+ <div class="headrow"><div><div class="logo">the frequency.</div><div class="tag">TWO VOICES, ONE FREQUENCY, ENDLESS STORIES.</div></div><button class="btn primary" onclick="showPage('admin')">✎ EDITOR LOGIN</button></div>
+ <nav>
+  <button class="active" data-page="home" onclick="showPage('home')">HOME</button>
+  <button data-page="radio" onclick="showPage('radio')">RADIO STATION</button>
+  <button data-page="magazine" onclick="showPage('magazine')">THE MAGAZINE</button>
+  <button data-page="mail" onclick="showPage('mail')">MAILBOX</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="panel"><div class="kicker">WELCOME, DEAR LISTENER ♡</div><h1>A little corner<br>of the internet.</h1><p class="muted">A radio station for your favorite sounds, and a magazine for stories worth keeping. Made by two people, shared with everyone.</p><div class="buttons"><button class="btn primary" onclick="showPage('radio')">♫ Tune in</button><button class="btn lav" onclick="showPage('magazine')">Read the latest issue ↗</button></div></div>
+  <div class="radio-art"><span class="float f1">✿</span><span class="float f2">♡</span><span class="float f3">✦</span><div class="radio"><div class="speaker"></div><div class="knobs"><div class="knob"></div><div class="knob"></div><div class="knob"></div></div></div></div>
+ </div>
+ <div class="sectionhead"><div><div class="kicker">FRESH OFF THE PRESS</div><h2>Latest stories</h2></div><button class="btn" onclick="showPage('magazine')">All articles →</button></div>
+ <div class="cards" id="homeArticles"></div>
+ <div class="sectionhead"><div><div class="kicker">ON THE AIR</div><h2>Now playing</h2></div></div>
+ <div class="panel" id="homeTrack">No song added yet. Editors can add music from the dashboard.</div>
+</section>
+
+<section id="radio" class="hidden">
+ <div class="kicker">✦ YOUR PERSONAL RADIO STATION</div><h1>Radio, with love.</h1><p class="muted">Pick a track, dedicate a song, or leave a little note for the other listener.</p>
+ <div class="panel"><div class="kicker">♫ RADIO PLAYER</div><h2 id="trackTitle">No track selected</h2><p class="muted" id="trackArtist">Add a song from Editor Dashboard.</p><audio id="audioPlayer" class="audio" controls></audio><div class="notice">Audio plays from files or direct audio URLs added by the editors. Some streaming links cannot be played directly here.</div></div>
+ <div class="sectionhead"><div><div class="kicker">THE PLAYLIST</div><h2>Recently added</h2></div></div><div class="panel" id="trackList"></div>
+ <div class="sectionhead"><div><div class="kicker">A LITTLE DEDICATION</div><h2>Send a song note</h2></div></div>
+ <div class="panel"><label>Your name</label><input id="dedName" placeholder="Listener name"><label>Song / message</label><textarea id="dedMsg" placeholder="This song reminds me of..."></textarea><button class="btn primary" onclick="sendDedication()">Send dedication ♡</button><div id="dedStatus" class="muted"></div></div>
+</section>
+
+<section id="magazine" class="hidden">
+ <div class="kicker">THE EDITORIAL DESK</div><h1>Stories & little things.</h1><p class="muted">An ever-growing collection of interviews, music, photographs, and everyday oddities.</p>
+ <div class="cards" id="articleGrid"></div>
+</section>
+
+<section id="mail" class="hidden">
+ <div class="kicker">POST OFFICE, OPEN 24/7</div><h1>Send us a little note.</h1><p class="muted">Leave a message, a song recommendation, or a question for the next issue.</p>
+ <div class="panel"><label>Your name (optional)</label><input id="mailName" placeholder="Anonymous listener"><label>Your message</label><textarea id="mailMessage" placeholder="Write something lovely..."></textarea><button class="btn primary" onclick="sendMail()">Drop it in the mailbox ♡</button><p id="mailStatus" class="muted"></p></div>
+ <div class="sectionhead"><div><div class="kicker">THE MAILBAG</div><h2>Recent notes</h2></div></div><div class="panel" id="mailList"></div>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="kicker">PRIVATE WORKSPACE</div><h1>Editor dashboard.</h1><p class="muted">Create and update the content that appears on your public website.</p>
+ <div class="notice"><b>Prototype note:</b> This demo saves content in this browser using local storage. It does not yet sync between two devices or provide secure accounts. For shared editing, connect Supabase and add real authentication.</div>
+ <div class="adminbox">
+  <h3>Magazine editor</h3>
+  <div class="formgrid"><div><label>Article title</label><input id="aTitle" placeholder="A story worth telling"></div><div><label>Category</label><select id="aCategory"><option>Cover Story</option><option>Interview</option><option>Music Review</option><option>Photo Editorial</option><option>Daily Oddity</option><option>Monthly Recap</option></select></div></div>
+  <label>Short description</label><input id="aDesc" placeholder="A little preview for the homepage...">
+  <label>Article content</label><textarea id="aBody" placeholder="Write your article here..."></textarea>
+  <label>Cover image URL (optional)</label><input id="aImage" placeholder="https://example.com/image.jpg">
+  <button class="btn primary" onclick="addArticle()">＋ Publish article</button>
+ </div>
+ <div class="adminbox" style="margin-top:16px">
+  <h3>Radio playlist editor</h3>
+  <div class="formgrid"><div><label>Song title</label><input id="sTitle" placeholder="Song title"></div><div><label>Artist</label><input id="sArtist" placeholder="Artist name"></div></div>
+  <label>Audio URL (MP3 or supported audio file)</label><input id="sUrl" placeholder="https://example.com/song.mp3">
+  <label>Cover image URL (optional)</label><input id="sImage" placeholder="https://example.com/cover.jpg">
+  <button class="btn primary" onclick="addTrack()">＋ Add to playlist</button>
+ </div>
+ <div class="adminbox" style="margin-top:16px">
+  <h3>Manage published content</h3><div id="manageArticles"></div><div id="manageTracks"></div>
+ </div>
+</section>
+</main>
+<footer>THE FREQUENCY · MADE WITH ♡ · THANK YOU FOR TUNING IN</footer>
+<script>
+const KEY='theFrequencyDemoV1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{articles:[{title:'The Beginning of Something',category:'Cover Story',desc:'A first little note from our independent corner of the internet.',body:'Welcome to The Frequency! This is where our stories, favorite sounds, and curious little discoveries live. Add your own articles from the editor dashboard.',image:''}],tracks:[],mail:[],dedications:[]};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+function articleCard(a,i){return `<article class="card">${a.image?`<img src="${esc(a.image)}" alt="" style="width:100%;height:135px;object-fit:cover;border-radius:13px;margin-bottom:14px">`:`<div class="cover">${esc(a.category||'THE FREQUENCY')}</div>`}<div class="meta">${esc(a.category||'STORY')} · ISSUE NO. ${String(i+1).padStart(2,'0')}</div><h3 style="margin-top:9px">${esc(a.title)}</h3><p class="muted">${esc(a.desc)}</p><details><summary style="cursor:pointer;color:#a66f89;font-weight:800">Read story ↗</summary><p style="white-space:pre-wrap;margin-top:12px">${esc(a.body)}</p></details></article>`}
+function render(){
+ document.getElementById('homeArticles').innerHTML=data.articles.slice(0,3).map(articleCard).join('')||'<p class="muted">No stories yet.</p>';
+ document.getElementById('articleGrid').innerHTML=data.articles.map(articleCard).join('')||'<p class="muted">No articles published yet.</p>';
+ const current=data.tracks[0];
+ document.getElementById('homeTrack').innerHTML=current?`<b>${esc(current.title)}</b> — ${esc(current.artist)}<br><button class="btn" onclick="playTrack(0)">Play this track ♫</button>`:'No song added yet. Editors can add music from the dashboard.';
+ document.getElementById('trackTitle').textContent=current?current.title:'No track selected';document.getElementById('trackArtist').textContent=current?current.artist:'Add a song from Editor Dashboard.';
+ document.getElementById('trackList').innerHTML=data.tracks.map((t,i)=>`<div class="item"><b>${esc(t.title)}</b> <span class="muted">— ${esc(t.artist)}</span><button class="btn" style="float:right" onclick="playTrack(${i})">Play</button></div>`).join('')||'<p class="muted">Your playlist is waiting for its first song.</p>';
+ document.getElementById('mailList').innerHTML=data.mail.slice().reverse().map(m=>`<div class="item"><b>${esc(m.name||'Anonymous listener')}</b><p class="muted" style="white-space:pre-wrap;margin:5px 0 0">${esc(m.message)}</p></div>`).join('')||'<p class="muted">No notes yet. Be the first to write!</p>';
+ document.getElementById('manageArticles').innerHTML='<h3>Articles</h3>'+data.articles.map((a,i)=>`<div class="item">${esc(a.title)} <button class="btn" onclick="deleteArticle(${i})" style="float:right">Delete</button></div>`).join('');
+ document.getElementById('manageTracks').innerHTML='<h3 style="margin-top:20px">Playlist</h3>'+data.tracks.map((t,i)=>`<div class="item">${esc(t.title)} — ${esc(t.artist)} <button class="btn" onclick="deleteTrack(${i})" style="float:right">Delete</button></div>`).join('');
+}
+function addArticle(){let title=aTitle.value.trim();if(!title)return alert('Please add an article title.');data.articles.unshift({title,category:aCategory.value,desc:aDesc.value,body:aBody.value,image:aImage.value});[aTitle,aDesc,aBody,aImage].forEach(x=>x.value='');save();alert('Article published!')}
+function addTrack(){let title=sTitle.value.trim(),url=sUrl.value.trim();if(!title||!url)return alert('Please add a song title and audio URL.');data.tracks.unshift({title,artist:sArtist.value,url,image:sImage.value});[sTitle,sArtist,sUrl,sImage].forEach(x=>x.value='');save();alert('Track added!')}
+function playTrack(i){let t=data.tracks[i];if(!t)return;let p=document.getElementById('audioPlayer');p.src=t.url;p.play().catch(()=>alert('This audio link could not be played. Try a direct MP3 or supported audio URL.'));document.getElementById('trackTitle').textContent=t.title;document.getElementById('trackArtist').textContent=t.artist;showPage('radio')}
+function deleteArticle(i){if(confirm('Delete this article?')){data.articles.splice(i,1);save()}}
+function deleteTrack(i){if(confirm('Remove this track?')){data.tracks.splice(i,1);save()}}
+function sendMail(){let message=mailMessage.value.trim();if(!message)return alert('Write a message first.');data.mail.push({name:mailName.value,message,date:Date.now()});mailName.value='';mailMessage.value='';save();mailStatus.textContent='Your note has been delivered. Thank you ♡'}
+function sendDedication(){let message=dedMsg.value.trim();if(!message)return alert('Write a dedication first.');data.dedications.push({name:dedName.value,message});dedName.value='';dedMsg.value='';dedStatus.textContent='Your dedication has been saved ♡'}
+render();
+</script>
+</body>
+</html>
